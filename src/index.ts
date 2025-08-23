@@ -93,8 +93,8 @@ const TOOLS = [
   }
 ];
 
-// Helper function to generate slide prompt
-function generateSlidePrompt(params: any): string {
+// Helper function to generate slide prompt (deprecated - use generateMajinSlidePrompt instead)
+function generateSlidePromptOld(params: any): string {
   const {
     topic,
     slides_count = 10,
@@ -160,6 +160,37 @@ ${include_code ? "```language\n// Code example here\n```" : ""}
 5. Include a "Thank You" or Q&A slide
 
 Please generate the complete markdown presentation following these specifications.
+`;
+
+  return prompt;
+}
+
+// New Majin-style slide prompt generator
+function generateSlidePrompt(params: any): string {
+  // パラメータは使用せず、固定のまじん式プロンプトを返す
+  return generateMajinSlidePrompt();
+}
+
+// Helper function to generate Majin-style prompt
+function generateMajinSlidePrompt(): string {
+  // まじん式プロンプト全体を返す
+  // ここに完全なプロンプトを貼り付けてください
+  const prompt = `
+ここに完全なまじん式プロンプトを貼り付けてください。
+以下の内容をすべて含めてください：
+
+1.0 PRIMARY_OBJECTIVE — 最終目標
+2.0 GENERATION_WORKFLOW — 厳守すべき思考と生成のプロセス
+3.0 slideDataスキーマ定義（GooglePatternVer.+SpeakerNotes）
+4.0 COMPOSITION_RULES（GooglePatternVer.） — 美しさと論理性を最大化する絶対規則
+5.0 SAFETY_GUIDELINES — GASエラー回避とAPI負荷の配慮
+6.0 OUTPUT_FORMAT — 最終出力形式
+7.0 GOOGLE_TEMPLATE_BLUEPRINT — 【Universal Google Design Ver.】完成済み設計図
+
+注意事項：
+- バッククォート（\`）は \\` にエスケープしてください
+- ドル記号（$）は \\$ にエスケープしてください
+- バックスラッシュ（\\）は \\\\ にエスケープしてください
 `;
 
   return prompt;
