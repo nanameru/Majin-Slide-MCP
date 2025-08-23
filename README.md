@@ -1,6 +1,16 @@
+このMCPは、[まじんさん](https://x.com/Majin_AppSheet) の [こちらのnote記事](https://note.com/majin_108/n/n39235bcacbfc) で公開されたプロンプトを使わせていただいています。要チェックしてください！X、noteもフォローをよろしくお願いします！
+
 # Majin Slide MCP
 
 A Model Context Protocol (MCP) server for generating markdown slide presentations with AI-powered prompts. This server helps you create professional presentations by generating structured prompts and saving them as markdown files.
+
+## Marpのプレビューとエクスポート（Cursor / VS Code）
+
+生成したMarp形式（Markdown）のスライドは、CursorやVS Codeで拡張機能「Marp for VS Code」をインストールすると、エディタ上でプレビュー表示でき、さらにPowerPoint（.pptx）/ PDF / HTMLとしてエクスポートできます。
+
+- Cursor / VS Code の拡張機能から「Marp for VS Code」をインストール
+- `.md` ファイルを開き、コマンドパレットで「Marp: Open Preview」を実行してプレビュー
+- エクスポートは「Marp: Export」から選択（PowerPoint / PDF / HTML）
 
 ## Key Features
 
