@@ -151,27 +151,15 @@ Follow Windsurf MCP documentation and use the standard config above.
 ## Available Tools
 
 ### 1. generate_slide_prompt
-Generate a comprehensive markdown slide presentation prompt.
+Generate a comprehensive Marp-oriented prompt. Only `topic` is required; the server embeds it into the prompt.
 
 **Parameters:**
 - `topic` (required): The main topic of the presentation
-- `slides_count`: Number of slides (default: 10)
-- `style`: Presentation style - "professional", "creative", "academic", "casual" (default: "professional")
-- `audience`: Target audience (default: "general")
-- `language`: Language for the presentation (default: "English")
-- `include_images`: Include image placeholders (default: true)
-- `include_code`: Include code examples if relevant (default: false)
 
 **Example:**
 ```json
 {
-  "topic": "Introduction to Machine Learning",
-  "slides_count": 12,
-  "style": "academic",
-  "audience": "university students",
-  "language": "English",
-  "include_images": true,
-  "include_code": true
+  "topic": "Introduction to Machine Learning"
 }
 ```
 
@@ -192,10 +180,7 @@ Save the generated slide content to a markdown file.
 }
 ```
 
-### 3. list_slide_templates
-Get information about available templates and markdown features.
-
-**No parameters required**
+<!-- list_slide_templates was removed -->
 
 ## Workflow Example
 

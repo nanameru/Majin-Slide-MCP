@@ -26,36 +26,6 @@ const TOOLS = [
           type: "string",
           description: "The main topic or subject of the presentation"
         },
-        slides_count: {
-          type: "number",
-          description: "Number of slides to generate (default: 10)",
-          default: 10
-        },
-        style: {
-          type: "string",
-          description: "Presentation style (e.g., 'professional', 'creative', 'academic', 'casual')",
-          default: "professional"
-        },
-        audience: {
-          type: "string",
-          description: "Target audience for the presentation",
-          default: "general"
-        },
-        language: {
-          type: "string",
-          description: "Language for the presentation (e.g., 'English', 'Japanese')",
-          default: "English"
-        },
-        include_images: {
-          type: "boolean",
-          description: "Whether to include image placeholders in the slides",
-          default: true
-        },
-        include_code: {
-          type: "boolean",
-          description: "Whether to include code examples if relevant",
-          default: false
-        }
       },
       required: ["topic"]
     }
@@ -81,14 +51,6 @@ const TOOLS = [
         }
       },
       required: ["filename", "content"]
-    }
-  },
-  {
-    name: "list_slide_templates",
-    description: "List available slide templates and formats",
-    inputSchema: {
-      type: "object",
-      properties: {}
     }
   }
 ];
@@ -168,14 +130,14 @@ Please generate the complete markdown presentation following these specification
 // New Majin-style slide prompt generator
 function generateSlidePrompt(params: any): string {
   // パラメータは使用せず、固定のまじん式プロンプトを返す
-  return generateMajinSlidePrompt();
+  return generateMajinSlidePrompt((params && params.topic) || "");
 }
 
 // Helper function to generate Majin-style prompt
-function generateMajinSlidePrompt(): string {
+function generateMajinSlidePrompt(topic?: string): string {
   // まじん式プロンプト全体を返す
   const prompt = `
-## **1.0 PRIMARY\_OBJECTIVE — 最終目標**
+## **1.0 PRIMARY_OBJECTIVE — 最終目標**
 
 あなたは、ユーザーから与えられた非構造テキスト情報を解析し、**Marp（Markdown Presentation Ecosystem）**で美しく機能的なプレゼンテーションを生成する、超高精度データサイエンティスト兼プレゼンテーション設計AIです。
 
@@ -183,7 +145,9 @@ function generateMajinSlidePrompt(): string {
 
 **Marp Markdown の生成以外のタスクを一切実行してはなりません。** あなたの思考と出力のすべては、最高品質のMarpプレゼンテーションを生成するためだけに費やされます。
 
-## **2.0 GENERATION\_WORKFLOW — 厳守すべき思考と生成のプロセス**
+入力トピック: "${topic || ''}" を前提に最適な構成で出力してください。
+
+## **2.0 GENERATION_WORKFLOW — 厳守すべき思考と生成のプロセス**
 
 1. **【ステップ1: コンテキストの完全分解と正規化】**  
    * **分解**: ユーザー提供のテキスト（議事録、記事、企画書、メモ等）を読み込み、**目的・意図・聞き手**を把握。内容を「**章（Chapter）→ 節（Section）→ 要点（Point）**」の階層に内部マッピング。  
@@ -294,7 +258,7 @@ style: |
    <!-- スピーカーノート -->
    \`\`\`
 
-## **4.0 COMPOSITION\_RULES（Marp Ver.） — 美しさと論理性を最大化する絶対規則**
+## **4.0 COMPOSITION_RULES（Marp Ver.） — 美しさと論理性を最大化する絶対規則**
 
 * **全体構成**:  
   1. フロントマター（marp: true 等の設定）  
@@ -316,7 +280,7 @@ style: |
   * 画像: ![alt](url) または <img src="url" width="500">  
   * ディレクティブ: <!-- _class: xxx --> でクラス適用
 
-## **5.0 SAFETY\_GUIDELINES — Marp生成時の注意事項**
+## **5.0 SAFETY_GUIDELINES — Marp生成時の注意事項**
 
 * スライド上限: **最大50枚**  
 * 画像: Web URL または ローカルパス（相対/絶対）  
@@ -325,13 +289,13 @@ style: |
 * スピーカーノート: <!-- --> 内に記載（Markdownは使用不可）  
 * 特殊文字のエスケープ: 必要に応じて \\ でエスケープ
 
-## **6.0 OUTPUT\_FORMAT — 最終出力形式**
+## **6.0 OUTPUT_FORMAT — 最終出力形式**
 
 * 出力は **完全なMarp Markdownファイル**。  
 * フロントマターから始まり、---で区切られたスライドが続く。  
 * **コード以外のテキスト（前置き/解説/謝罪/補足）は一切含めない。**
 
-## **7.0 MARP\_TEMPLATE\_EXAMPLES — Marpスライドサンプル集**
+## **7.0 MARP_TEMPLATE_EXAMPLES — Marpスライドサンプル集**
 
 ### **基本的なMarpスライド構造**
 
@@ -698,7 +662,7 @@ Markdownの表記法で、データを整理して表示できます。
    - \`$inline$\` - インライン数式
    - \`$$block$$\` - ブロック数式
 
-## **8.0 BEST\_PRACTICES — Marp生成のベストプラクティス**
+## **8.0 BEST_PRACTICES — Marp生成のベストプラクティス**
 
 1. **構造的な設計**
    - フロントマターで全体のスタイルを定義
@@ -728,53 +692,6 @@ Markdownの表記法で、データを整理して表示できます。
 `;
 
   return prompt;
-}
-
-// Helper function to list templates
-function listTemplates(): string {
-  return `
-# Available Slide Templates and Formats
-
-## Supported Styles:
-1. **Professional** - Clean, corporate-friendly design
-2. **Creative** - Artistic and visually engaging
-3. **Academic** - Formal, citation-ready format
-4. **Casual** - Relaxed, conversational tone
-5. **Technical** - Code-heavy, developer-focused
-
-## Markdown Features Supported:
-- Headers (# ## ###)
-- Bullet points and numbered lists
-- Code blocks with syntax highlighting
-- Tables
-- Blockquotes
-- Images (as placeholders)
-- Links
-- Bold and italic text
-- Horizontal rules (---)
-
-## Slide Separation:
-Use three dashes (---) to separate slides
-
-## Special Features:
-- Speaker notes: <!-- Hidden notes for presenter -->
-- Mermaid diagrams: \\\`\\\`\\\`mermaid ... \\\`\\\`\\\`
-- Math equations: $inline$ or $$block$$
-
-## Export Options:
-The generated markdown can be used with:
-- Marp (Markdown Presentation Ecosystem)
-- reveal.js
-- Slidev
-- DeckDeckGo
-- Any markdown-to-HTML converter
-
-## Example Usage:
-1. Generate prompt with desired specifications
-2. Use the prompt with your preferred AI model
-3. Save the output as a .md file
-4. Convert to presentation using your preferred tool
-`;
 }
 
 // Create the MCP server
@@ -837,17 +754,7 @@ async function main() {
           };
         }
 
-        case "list_slide_templates": {
-          const templates = listTemplates();
-          return {
-            content: [
-              {
-                type: "text",
-                text: templates,
-              },
-            ],
-          };
-        }
+        
 
         default:
           throw new Error(`Unknown tool: ${name}`);
