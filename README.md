@@ -27,14 +27,25 @@ First, install the MCP server with your client.
   "mcpServers": {
     "majin-slide": {
       "command": "npx",
-      "args": ["@majin/majin-slide-mcp@latest"]
+      "args": ["@taiyokimura/majin-slide-mcp@latest"]
     }
   }
 }
 ```
 
-[Install in VS Code](https://insiders.vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%7B%22name%22%3A%22majin-slide%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22%40majin%2Fmajin-slide-mcp%40latest%22%5D%7D)  
-[Install in VS Code Insiders](https://insiders.vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%7B%22name%22%3A%22majin-slide%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22%40majin%2Fmajin-slide-mcp%40latest%22%5D%7D)
+[Install in VS Code](https://insiders.vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%7B%22name%22%3A%22majin-slide%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22%40taiyokimura%2Fmajin-slide-mcp%40latest%22%5D%7D)  
+[Install in VS Code Insiders](https://insiders.vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%7B%22name%22%3A%22majin-slide%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22%40taiyokimura%2Fmajin-slide-mcp%40latest%22%5D%7D)
+
+### Quick usage (利用手順)
+
+```bash
+# npx（非対話フラグ付き）
+claude mcp add majin-slide -s user -- npx -y @taiyokimura/majin-slide-mcp@latest
+
+# グローバルインストール
+npm i -g @taiyokimura/majin-slide-mcp \
+  && claude mcp add majin-slide -s user -- majin-slide-mcp
+```
 
 <details>
 <summary><b>Claude Code (Recommended)</b></summary>
@@ -42,7 +53,7 @@ First, install the MCP server with your client.
 Use the Claude Code CLI to add the MCP server:
 
 ```bash
-claude mcp add majin-slide -s user -- npx @majin/majin-slide-mcp@latest
+claude mcp add majin-slide -s user -- npx @taiyokimura/majin-slide-mcp@latest
 ```
 
 Remove if needed:
@@ -68,7 +79,7 @@ Use the following:
 - Name: majin-slide
 - Type: command
 - Command: npx
-- Args: @majin/majin-slide-mcp@latest
+- Args: @taiyokimura/majin-slide-mcp@latest
 - Auto start: on (optional)
 </details>
 
@@ -78,7 +89,7 @@ Use the following:
 Add via CLI:
 
 ```bash
-code --add-mcp '{"name":"majin-slide","command":"npx","args":["@majin/majin-slide-mcp@latest"]}'
+code --add-mcp '{"name":"majin-slide","command":"npx","args":["@taiyokimura/majin-slide-mcp@latest"]}'
 ```
 
 Or use the install links above.
@@ -89,7 +100,7 @@ Or use the install links above.
 
 Add MCP Server with:
 - Command: npx
-- Args: ["@majin/majin-slide-mcp@latest"]
+- Args: ["@taiyokimura/majin-slide-mcp@latest"]
 </details>
 
 <details>
@@ -98,7 +109,7 @@ Add MCP Server with:
 Advanced settings → Extensions → Add custom extension:
 - Type: STDIO
 - Command: npx
-- Args: @majin/majin-slide-mcp@latest
+- Args: @taiyokimura/majin-slide-mcp@latest
 - Enabled: true
 </details>
 
@@ -115,7 +126,7 @@ Example `~/.config/opencode/opencode.json`:
       "type": "local",
       "command": [
         "npx",
-        "@majin/majin-slide-mcp@latest"
+        "@taiyokimura/majin-slide-mcp@latest"
       ],
       "enabled": true
     }
