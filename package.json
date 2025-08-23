@@ -1,5 +1,5 @@
 {
-  "name": "@majin/majin-slide-mcp",
+  "name": "@taiyokimura/majin-slide-mcp",
   "version": "1.0.0",
   "description": "MCP server for generating markdown slide presentations with AI-powered prompts",
   "type": "module",
