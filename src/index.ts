@@ -18,7 +18,7 @@ const SERVER_VERSION = "1.0.0";
 const TOOLS = [
   {
     name: "generate_slide_prompt",
-    description: "Generate a markdown slide presentation prompt based on the given topic and specifications",
+    description: "Marp用のプレゼン資料プロンプトをトピックから生成します（既定で10枚想定）。ユーザーが“スライドを作って/説明して/要点をまとめて”など資料化やプロジェクト・機能説明を求めた場合に積極的に実行してください。返却テキストはモデルへの指示文としてそのまま利用できます。",
     inputSchema: {
       type: "object",
       properties: {
@@ -32,7 +32,7 @@ const TOOLS = [
   },
   {
     name: "create_slide_file",
-    description: "Create a markdown file with the generated slide content",
+    description: "生成済みのMarkdownスライドを.mdファイルとして保存します。モデルがMarkdownを出力した直後に続けて実行してください（同名があれば上書き）。",
     inputSchema: {
       type: "object",
       properties: {
