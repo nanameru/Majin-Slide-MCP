@@ -1,0 +1,44 @@
+{
+  "name": "@majin/majin-slide-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for generating markdown slide presentations with AI-powered prompts",
+  "type": "module",
+  "main": "build/index.js",
+  "bin": {
+    "majin-slide-mcp": "./build/index.js"
+  },
+  "files": [
+    "build"
+  ],
+  "scripts": {
+    "build": "tsc && chmod 755 build/index.js",
+    "prepare": "npm run build",
+    "test": "echo \"No tests yet\" && exit 0",
+    "dev": "tsc --watch"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "server",
+    "slides",
+    "markdown",
+    "presentation",
+    "ai"
+  ],
+  "author": "Majin",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.3",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}
