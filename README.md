@@ -4,6 +4,10 @@
 
 A Model Context Protocol (MCP) server for generating markdown slide presentations with AI-powered prompts. This server helps you create professional presentations by generating structured prompts and saving them as markdown files.
 
+<a href="https://glama.ai/mcp/servers/@nanameru/Majin-Slide-MCP">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@nanameru/Majin-Slide-MCP/badge" alt="Majin Slide MCP server" />
+</a>
+
 ## Marpのプレビューとエクスポート（Cursor / VS Code）
 
 生成したMarp形式（Markdown）のスライドは、CursorやVS Codeで拡張機能「Marp for VS Code」をインストールすると、エディタ上でプレビュー表示でき、さらにPowerPoint（.pptx）/ PDF / HTMLとしてエクスポートできます。
